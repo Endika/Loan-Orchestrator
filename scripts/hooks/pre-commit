@@ -16,7 +16,6 @@ echo ""
 
 # Run frontend tests
 echo "🧪 Running frontend tests (make frontend-check)..."
-cd frontend
 if ! make frontend-check; then
     echo "❌ Frontend tests failed. Please fix the errors before committing."
     exit 1
