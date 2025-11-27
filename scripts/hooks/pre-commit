@@ -1,0 +1,27 @@
+#!/bin/bash
+
+set -e
+
+echo "Running pre-commit checks..."
+echo ""
+
+# Run backend checks
+echo "🔍 Running backend checks (make backend-check)..."
+if ! make backend-check; then
+    echo "❌ Backend checks failed. Please fix the errors before committing."
+    exit 1
+fi
+
+echo ""
+
+# Run frontend tests
+echo "🧪 Running frontend tests (make frontend-check)..."
+cd frontend
+if ! make frontend-check; then
+    echo "❌ Frontend tests failed. Please fix the errors before committing."
+    exit 1
+fi
+
+echo ""
+echo "✅ All pre-commit checks passed!"
+
